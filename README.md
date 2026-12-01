@@ -21,8 +21,8 @@ Built with Streamlit · scikit-learn · Plotly · optional Claude (Anthropic) ge
 ## Quick start
 
 ```bash
-git clone https://github.com/<you>/hs-business-case-ai.git
-cd hs-business-case-ai
+git clone https://github.com/harishsatyala/HS-Business-Case-AI.git
+cd HS-Business-Case-AI
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app.py
