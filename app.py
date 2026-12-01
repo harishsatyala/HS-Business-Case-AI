@@ -630,7 +630,7 @@ elif page.startswith("📈"):
     kpi(c[2], "SPI / SPI(t)", f"{s['spi']:.2f} / {s['spi_t']:.2f}", f"SV {money(s['sv'])}", rag_color(s["schedule_rag"]))
     kpi(c[3], "EAC (BAC/CPI)", money(s["eac"]), f"composite {money(s['eac_composite'])}")
     kpi(c[4], "VAC", money(s["vac"]), color=GOOD if s["vac"] >= 0 else BAD)
-    kpi(c[5], "TCPI", f"{s['tcpi']:.2f}", f"forecast duration {s['forecast_duration']:.1f}")
+    kpi(c[5], f"TCPI ({s['tcpi_basis'].split()[0]})", f"{s['tcpi']:.2f}", f"forecast duration {s['forecast_duration']:.1f}")
     st.write("")
     c1, c2 = st.columns([3, 2])
     with c1:

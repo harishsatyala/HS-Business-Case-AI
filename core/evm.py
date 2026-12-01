@@ -43,7 +43,9 @@ def compute(df: pd.DataFrame, bac: float) -> pd.DataFrame:
     d["eac_budget_rate"] = d["ac"] + (bac - d["ev"])                    # atypical variance
     d["etc"] = d["eac_cpi"] - d["ac"]
     d["vac"] = bac - d["eac_cpi"]
-    d["tcpi_bac"] = safe(bac - d["ev"], bac - d["ac"])
+    # TCPI vs BAC is only meaningful while BAC - AC > 0; afterwards use TCPI vs EAC
+    d["tcpi_bac"] = np.where(bac - d["ac"] > 0, safe(bac - d["ev"], bac - d["ac"]), np.nan)
+    d["tcpi_eac"] = safe(bac - d["ev"], d["eac_cpi"] - d["ac"])
     # Earned schedule (Lipke) - ES in periods
     pv = d["pv"].values
     es = []
@@ -75,7 +77,9 @@ def status(d: pd.DataFrame, bac: float, planned_duration: int) -> Dict:
         bac=bac, pv=last["pv"], ev=last["ev"], ac=last["ac"],
         cv=last["cv"], sv=last["sv"], cpi=last["cpi"], spi=last["spi"], spi_t=spi_t,
         eac=last["eac_cpi"], eac_composite=last["eac_cpi_spi"], etc=last["etc"], vac=last["vac"],
-        tcpi=last["tcpi_bac"], pct_complete=last["pct_complete"],
+        tcpi=last["tcpi_bac"] if np.isfinite(last["tcpi_bac"]) else last["tcpi_eac"],
+        tcpi_basis="BAC" if np.isfinite(last["tcpi_bac"]) else "EAC (BAC already exceeded)",
+        pct_complete=last["pct_complete"],
         forecast_duration=ieac_t, planned_duration=planned_duration,
         cost_rag=rag(last["cpi"]), schedule_rag=rag(spi_t),
     )

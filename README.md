@@ -30,6 +30,9 @@ streamlit run app.py
 
 The app opens with a generic demo project business case. To see auto-routing and extraction, upload the files in `sample_inputs/` on the **Documents** page.
 
+### Real-project test pack
+`test_data/crossrail/` contains an end-to-end backtest built from published UK data on Crossrail (Elizabeth line): business case, funding, annual spend 2010–2021, risks, benefits and final outcome. See `test_data/crossrail/README_TEST_GUIDE.md`.
+
 ### Generative AI (optional)
 Create `.streamlit/secrets.toml` (see `secrets.toml.example`):
 ```toml

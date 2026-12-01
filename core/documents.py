@@ -152,8 +152,17 @@ def suggest_assumptions(text: str) -> Dict[str, Dict]:
                     continue
                 dist = mm.start()
                 money = extract_money(seg[mm.start(): mm.end() + 2] + " ", window=0)
-                if len(money) and (best is None or dist < best[0]):
-                    best = (dist, float(money["amount"].iloc[0]), text[km.start(): km.end() + mm.end() + 10])
+                if not len(money):
+                    continue
+                before = low[max(0, km.start() - 45): km.start()]
+                # prefer annual / per-year figures; penalise present-value or total figures
+                score = dist
+                if re.search(r"annual|per year|p\.a\.|yearly|each year", before + seg.lower()):
+                    score -= 200
+                if re.search(r"present value|\bpv\b|npv|total|whole[- ]life", before + seg.lower()):
+                    score += 200
+                if best is None or score < best[0]:
+                    best = (score, float(money["amount"].iloc[0]), text[km.start(): km.end() + mm.end() + 10])
         if best:
             found[fld] = dict(value=best[1], evidence=best[2].replace("\n", " ").strip())
     for fld, keys in PCT_KEYS.items():
