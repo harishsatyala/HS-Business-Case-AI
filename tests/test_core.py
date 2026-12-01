@@ -32,7 +32,9 @@ def test_appraisal_and_breakeven():
     res = F.appraisal(DEMO)
     m = res["metrics"]
     assert m["npv"] > 0 and m["irr"] > DEMO.discount_rate
-    assert m["lcoe"] and 20 < m["lcoe"] < 200
+    d = DEMO.to_dict(); d["annual_energy_mwh"] = 100_000
+    lc = F.appraisal(F.ProjectAssumptions(**d))["metrics"]["lcoe"]
+    assert lc and lc > 0
     be = F.breakeven(DEMO, "annual_revenue")
     d = DEMO.to_dict(); d["annual_revenue"] = be
     assert F.appraisal(F.ProjectAssumptions(**d))["metrics"]["npv"] == pytest.approx(0, abs=1e3)

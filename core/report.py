@@ -39,7 +39,7 @@ def html_report(project: str, cur: str, metrics: Dict, mc: Dict, evm: Dict, fc: 
         row("MIRR", _fmt(metrics.get("mirr"), "pct")), row("Payback", _fmt(metrics.get("payback"), "yrs")),
         row("Discounted payback", _fmt(metrics.get("discounted_payback"), "yrs")),
         row("Benefit-cost ratio", _fmt(metrics.get("bcr"), "num")),
-        row("LCOE (per MWh)", _fmt(metrics.get("lcoe"), "num") if metrics.get("lcoe") else "n/a"),
+        row("Levelised cost per unit", _fmt(metrics.get("lcoe"), "num") if metrics.get("lcoe") else "n/a"),
         row("Peak funding", _fmt(metrics.get("peak_funding"), cur=cur))])
     risk_s = "".join([
         row("NPV P10 / P50 / P90", " / ".join(_fmt(mc.get(k), cur=cur) for k in ("npv_p10", "npv_p50", "npv_p90"))),

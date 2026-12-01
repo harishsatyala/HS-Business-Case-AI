@@ -8,9 +8,9 @@ Built with Streamlit · scikit-learn · Plotly · optional Claude (Anthropic) ge
 
 | Module | Capability | Standards / methods |
 |---|---|---|
-| 📂 **Documents & AI Extraction** | Upload many PDF / Word / Excel / CSV / TXT / JSON files at once. Extracts text and tables, money amounts (EUR/USD/GBP/INR, "Mio", "bn", "crore"), and model inputs (CAPEX, OPEX, revenue, WACC, tax, life, MWh). Mines risk statements into a draft register (TF-IDF classifier) and maps evidence to the Five Cases. Auto-routes EVM exports, risk registers, benefits registers and historical portfolios. | NLP + optional Claude deep extraction |
+| 📂 **Documents & AI Extraction** | Upload many PDF / Word / Excel / CSV / TXT / JSON files at once. Extracts text and tables, money amounts (EUR/USD/GBP/INR, "Mio", "bn", "crore"), and model inputs (CAPEX, OPEX, revenue, WACC, tax, contingency, asset life). Mines risk statements into a draft register (TF-IDF classifier) and maps evidence to the Five Cases. Auto-routes EVM exports, risk registers, benefits registers and historical portfolios. | NLP + optional Claude deep extraction |
 | 🧭 **Business Case** | Five Case Model, stage-gate checklists (SOC → OBC → FBC → Delivery → Closure), options appraisal with multi-criteria scoring | HM Treasury Green Book, PRINCE2, ISO 21502 |
-| 💶 **Financial Model** | Life-cycle DCF: NPV, IRR, MIRR, payback, discounted payback, PI, BCR, LCOE, peak funding, optimism bias, tornado, break-even, scenarios, two-way NPV grid | Green Book, EU CBA Guide (DG REGIO), IEA/NREL LCOE, IEC 60300-3-3 |
+| 💶 **Financial Model** | Life-cycle DCF: NPV, IRR, MIRR, payback, discounted payback, PI, BCR, levelised cost (optional), peak funding, optimism bias, tornado, break-even, scenarios, two-way NPV grid | Green Book, EU CBA Guide (DG REGIO), IEC 60300-3-3 life-cycle costing |
 | 🎲 **Risk & Monte Carlo** | ISO 31000 5×5 register with EMV. PERT Monte Carlo on CAPEX / revenue / OPEX / rate plus discrete risk events. Outputs NPV & IRR P10/P50/P90, CAPEX S-curve, P80 contingency and driver ranking. | AACE 18R-97, 41R-08, 40R-08, 57R-09 |
 | 📈 **Delivery Status (EVM)** | CPI, SPI, SPI(t), CV, SV, EAC (3 methods), ETC, VAC, TCPI, Earned Schedule, RAG status | ANSI/EIA-748, ISO 21508, PMI EVM standard |
 | 🤖 **AI Forecast** | Gradient-boosted **quantile** models (P10/P50/P90) for final cost and schedule. Random-forest probability of a >10% overrun. Ensemble EAC, cost-to-complete band, Isolation-Forest anomaly detection, feature importance. Retrains on **your** historical project portfolio. | Reference-class forecasting |
@@ -28,7 +28,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The app opens with a demo project (60 MW onshore wind repowering). To see auto-routing and extraction, upload the files in `sample_inputs/` on the **Documents** page.
+The app opens with a generic demo project business case. To see auto-routing and extraction, upload the files in `sample_inputs/` on the **Documents** page.
 
 ### Generative AI (optional)
 Create `.streamlit/secrets.toml` (see `secrets.toml.example`):
@@ -52,7 +52,7 @@ The app detects the file and retrains the forecasting models automatically. With
 ## Project structure
 ```
 app.py               Streamlit dashboard (10 pages)
-core/finance.py      DCF, LCOE, sensitivity, scenarios, break-even
+core/finance.py      DCF, life-cycle costing, sensitivity, scenarios, break-even
 core/risk.py         Monte Carlo, AACE classes, risk register scoring
 core/evm.py          Earned value & earned schedule
 core/ml.py           Quantile GBM, RF classifier, ensemble EAC, anomaly detection

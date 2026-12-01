@@ -90,7 +90,7 @@ def profitability_index(rate: float, cashflows) -> Optional[float]:
 class ProjectAssumptions:
     name: str = "New Project"
     currency: str = "EUR"
-    sector: str = "Wind Energy"
+    sector: str = "Capital Investment Project"
     capex: float = 50_000_000.0               # total investment
     capex_phasing: List[float] = field(default_factory=lambda: [0.4, 0.6])  # share by construction year
     life_years: int = 25                     # operating years
@@ -105,7 +105,7 @@ class ProjectAssumptions:
     decommissioning_pct: float = 0.03        # % of capex spent at end
     optimism_bias_capex: float = 0.0         # Green Book uplift (e.g. 0.10 = +10%)
     optimism_bias_benefits: float = 0.0      # downward adjustment to benefits
-    annual_energy_mwh: float = 0.0           # for LCOE (0 = not energy project)
+    annual_energy_mwh: float = 0.0           # optional output units/yr for levelised cost (0 = n/a)
     degradation: float = 0.005               # annual output degradation
     contingency_pct: float = 0.10
 
@@ -153,7 +153,7 @@ def build_cashflow(a: ProjectAssumptions) -> pd.DataFrame:
 
 
 def lcoe(a: ProjectAssumptions, df: Optional[pd.DataFrame] = None) -> Optional[float]:
-    """Levelised cost of energy (currency / MWh) - IEA/NREL: PV(costs) / PV(energy)."""
+    """Levelised cost per unit of output: PV(costs) / PV(output). Optional."""
     if a.annual_energy_mwh <= 0:
         return None
     df = build_cashflow(a) if df is None else df

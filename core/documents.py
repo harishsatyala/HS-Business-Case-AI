@@ -180,13 +180,13 @@ def suggest_assumptions(text: str) -> Dict[str, Dict]:
 # Risk sentence mining -> draft register
 # --------------------------------------------------------------------------- #
 RISK_TAXONOMY = {
-    "Technical / Design": "design change failure defect prototype test certification turbine blade gearbox performance technology maturity integration",
-    "Supply chain / Procurement": "supplier supply chain lead time shortage delivery vendor procurement steel components logistics vessel crane",
+    "Technical / Design": "design change failure defect prototype test certification specification quality performance technology maturity integration",
+    "Supply chain / Procurement": "supplier supply chain lead time shortage delivery vendor procurement materials components logistics equipment",
     "Schedule": "delay late slippage schedule milestone critical path postponed timeline extension of time",
     "Commercial / Contract": "claim variation liquidated damages penalty dispute contract fidic warranty termination change order",
     "Financial / Market": "price inflation currency exchange interest rate funding cash flow tariff subsidy commodity cost increase",
     "Regulatory / Permitting": "permit approval regulation compliance grid connection licence environmental authority law",
-    "HSE / Weather": "safety accident weather wind storm environmental incident injury offshore weather window",
+    "HSE / Weather": "safety accident weather storm environmental incident injury site conditions",
     "Resources / Organisation": "resource staff skill shortage key personnel turnover stakeholder governance",
 }
 RISK_CUES = re.compile(r"\b(risk|may|might|could|potential|uncertain|delay|exposure|threat|concern|issue|failure|penalt|overrun|shortage|claim)\w*", re.I)

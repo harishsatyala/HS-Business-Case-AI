@@ -447,7 +447,7 @@ elif page.startswith("🧭"):
         kpi(c[0], "Total CAPEX (incl. contingency)", money(met["total_capex"]))
         kpi(c[1], "Peak funding requirement", money(met["peak_funding"]))
         kpi(c[2], "PV benefits / PV costs", f"{met['bcr']:.2f}" if met["bcr"] else "n/a")
-        kpi(c[3], "LCOE", f"{SYM.get(cur,'')}{met['lcoe']:.1f}/MWh" if met["lcoe"] else "n/a")
+        kpi(c[3], "Profitability index", f"{met['profitability_index']:.2f}" if met["profitability_index"] else "n/a")
         st.write("")
         yearly = cf[["year", "phase", "capex", "revenue", "opex", "tax", "free_cash_flow"]].copy()
         fig = go.Figure()
@@ -472,7 +472,7 @@ elif page.startswith("🧭"):
 # =========================================================================== #
 elif page.startswith("💶"):
     st.title("💶 Financial model")
-    st.caption("DCF (NPV · IRR · MIRR · payback · PI · BCR) · LCOE (IEA/NREL) · Green Book optimism bias · sensitivity & break-even")
+    st.caption("DCF (NPV · IRR · MIRR · payback · PI · BCR) · life-cycle costing · Green Book optimism bias · sensitivity & break-even")
     with st.form("assumptions"):
         x = ss.assumptions
         c = st.columns(4)
@@ -491,8 +491,8 @@ elif page.startswith("💶"):
         x["life_years"] = int(c[2].number_input("Operating life (yrs)", value=int(x["life_years"]), step=1))
         x["depreciation_years"] = int(c[3].number_input("Depreciation (yrs)", value=int(x["depreciation_years"]), step=1))
         c = st.columns(4)
-        x["annual_energy_mwh"] = c[0].number_input("Energy MWh/yr (0 = n/a)", value=float(x["annual_energy_mwh"]), step=1000.0, format="%.0f")
-        x["degradation"] = c[1].number_input("Output degradation %/yr", value=float(x["degradation"]) * 100, step=0.1) / 100
+        x["annual_energy_mwh"] = c[0].number_input("Output units/yr (optional)", value=float(x["annual_energy_mwh"]), step=1000.0, format="%.0f")
+        x["degradation"] = c[1].number_input("Output decline %/yr", value=float(x["degradation"]) * 100, step=0.1) / 100
         x["optimism_bias_capex"] = c[2].number_input("Optimism bias CAPEX %", value=float(x["optimism_bias_capex"]) * 100, step=1.0,
                                                       help="HM Treasury Green Book supplementary guidance") / 100
         x["optimism_bias_benefits"] = c[3].number_input("Optimism bias benefits %", value=float(x["optimism_bias_benefits"]) * 100, step=1.0) / 100
@@ -512,7 +512,7 @@ elif page.startswith("💶"):
     kpi(c[1], "IRR", pct(met["irr"])); kpi(c[2], "MIRR", pct(met["mirr"]))
     kpi(c[3], "Payback", f"{met['payback']:.1f} y" if met["payback"] else "n/a", f"disc. {met['discounted_payback']:.1f} y" if met["discounted_payback"] else "never (discounted)")
     kpi(c[4], "Profitability index", f"{met['profitability_index']:.2f}" if met["profitability_index"] else "n/a")
-    kpi(c[5], "LCOE", f"{SYM.get(cur,'')}{met['lcoe']:.1f}/MWh" if met["lcoe"] else "n/a")
+    kpi(c[5], "Benefit-cost ratio", f"{met['bcr']:.2f}" if met["bcr"] else "n/a")
     st.write("")
     t1, t2, t3, t4 = st.tabs(["Cash-flow table", "Sensitivity (tornado)", "Scenarios", "Two-way NPV grid"])
     with t1:
@@ -534,7 +534,7 @@ elif page.startswith("💶"):
                 f"{(b/getattr(a, v)-1)*100:+.0f}% vs base" if b else "")
     with t3:
         sc = F.scenarios(a)
-        table(sc.assign(npv=sc["npv"].map(money), irr=sc["irr"].map(pct), bcr=sc["bcr"].round(2), payback=sc["payback"].round(1), lcoe=sc["lcoe"].round(1)))
+        table(sc.drop(columns=["lcoe"]).assign(npv=sc["npv"].map(money), irr=sc["irr"].map(pct), bcr=sc["bcr"].round(2), payback=sc["payback"].round(1)))
     with t4:
         caps = np.linspace(0.8, 1.3, 6); revs = np.linspace(0.8, 1.2, 5)
         grid = np.zeros((len(revs), len(caps)))
